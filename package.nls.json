@@ -1,0 +1,11 @@
+{
+  "description": "Use local Codex in the VS Code sidebar with your existing CLI permissions, models, and sign-in.",
+  "relay.new": "New chat",
+  "relay.history": "Session history",
+  "relay.attach": "Attach selection or active file",
+  "relay.open": "Open chat",
+  "relay.scope": "Switch project",
+  "relay.search": "Search sessions",
+  "relay.refresh": "Refresh sessions",
+  "executable": "Absolute path to the Codex executable. Leave blank to detect it automatically."
+}

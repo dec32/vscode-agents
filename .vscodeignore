@@ -1,0 +1,17 @@
+test/**
+.vscode/**
+*.vsix
+node_modules/**
+dist/**
+justfile
+package-lock.json
+.gitignore
+
+.github/**
+.gitattributes
+AGENTS.md
+src/**
+webview/**
+tsconfig*.json
+vite.config.mts
+.prettierrc.json

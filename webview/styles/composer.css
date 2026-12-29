@@ -1,0 +1,285 @@
+footer {
+  padding: 6px var(--pad) 7px;
+  max-height: 65vh;
+  overflow: auto;
+}
+#status,
+#policy,
+#queue,
+#chips {
+  color: var(--muted);
+  font-size: 11px;
+}
+#policy {
+  padding-top: 5px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: center;
+  unicode-bidi: plaintext;
+}
+#status:not(:empty) {
+  margin: 4px 0 8px;
+  overflow-wrap: anywhere;
+}
+#composer {
+  border: 1px solid var(--input-edge);
+  border-radius: 15px;
+  background: var(--input);
+  color: var(--input-ink);
+  padding: 6px;
+}
+#composer:focus-within {
+  border-color: var(--focus);
+}
+textarea {
+  resize: none;
+  field-sizing: content;
+  width: 100%;
+  max-height: 35vh;
+  min-height: 34px;
+  display: block;
+  outline: none;
+  padding: 5px;
+  color: var(--input-ink);
+}
+textarea::placeholder {
+  color: var(--vscode-input-placeholderForeground);
+}
+option {
+  color: var(--input-ink);
+  background: var(--input);
+}
+.queued {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.queued span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.queued button {
+  flex: none;
+}
+#chips button,
+#requests button,
+#queue button {
+  background: var(--hover);
+  margin: 2px;
+}
+#requests .questions {
+  margin-bottom: 8px;
+  padding: 8px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+}
+.questions .question,
+.questions small {
+  display: block;
+  overflow-wrap: anywhere;
+  margin-bottom: 5px;
+}
+.questions small {
+  color: var(--muted);
+}
+.questions input,
+.questions select {
+  display: block;
+  width: 100%;
+  padding: 5px;
+  margin: 4px 0;
+  color: var(--input-ink);
+  background: var(--input);
+}
+#requests pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 24vh;
+}
+#suggest {
+  max-height: 24vh;
+  overflow: auto;
+  background: var(--panel);
+  color: var(--panel-ink);
+  padding: 4px;
+  border-radius: 7px;
+  border: 1px solid var(--edge);
+  margin-bottom: 4px;
+}
+#suggest button {
+  display: block;
+  text-align: left;
+  width: 100%;
+}
+#suggest .active {
+  background: var(--active);
+  color: var(--active-ink);
+}
+#tools {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin-top: 3px;
+  white-space: nowrap;
+  --size: clamp(18px, 15cqi, 29px);
+}
+#tools button,
+#attachments button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 999px;
+  height: var(--size);
+  min-width: 0;
+}
+#tools > button:not(#picker) {
+  width: var(--size);
+  flex: 0 1 var(--size);
+  aspect-ratio: 1;
+}
+#tools svg,
+#attachments svg {
+  width: 17px;
+  height: 17px;
+  max-width: 75%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  pointer-events: none;
+}
+#tools #send {
+  background: var(--vscode-button-background, var(--input-ink));
+  color: var(--vscode-button-foreground, var(--input));
+}
+#tools #send svg {
+  stroke-width: 2.2;
+}
+#tools #send:disabled {
+  opacity: 0.5;
+}
+#tools #send:hover:not(:disabled) {
+  background: var(
+    --vscode-button-hoverBackground,
+    var(--vscode-button-background, var(--input-ink))
+  );
+}
+#tools #stop {
+  background: var(--hover);
+}
+#tools #picker {
+  margin-left: auto;
+  gap: 4px;
+  padding: 0 6px;
+  font-size: 12px;
+  flex: 0 20 auto;
+  max-width: calc(100% - 2 * var(--size) - 8px);
+}
+#modelName {
+  min-width: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-weight: 500;
+}
+#level {
+  color: var(--muted);
+  flex: none;
+}
+#tools #picker svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: var(--muted);
+}
+#attachments {
+  padding: 5px;
+  width: min(205px, calc(100vw - 10px));
+}
+#attachments button {
+  justify-content: flex-start;
+  gap: 9px;
+  width: 100%;
+  padding: 7px;
+  border-radius: 7px;
+}
+#selectors label {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+#selectors select {
+  width: 100%;
+  padding: 6px 4px;
+  background: var(--input);
+  color: var(--input-ink);
+}
+#selectors #model {
+  margin-bottom: 9px;
+}
+#selectors #policy {
+  padding-top: 8px;
+  line-height: 1.4;
+}
+@container (max-width:230px) {
+  #composer {
+    padding: 5px;
+  }
+  #tools {
+    gap: 2px;
+  }
+  #tools #picker {
+    font-size: 11px;
+    gap: 3px;
+    padding: 0 3px;
+  }
+}
+@container (max-width:148px) {
+  #tools #picker svg {
+    display: none;
+  }
+  #tools #picker {
+    gap: 2px;
+    padding: 0 1px;
+  }
+  #tools {
+    gap: 1px;
+  }
+  #composer {
+    padding: 3px;
+  }
+}
+@container (max-width:104px) {
+  #tools #modelName {
+    display: none;
+  }
+  #tools #picker {
+    overflow: hidden;
+  }
+  #tools #level {
+    flex-shrink: 1;
+    overflow: hidden;
+  }
+}
+
+#selectors select,
+.questions input,
+.questions select {
+  border: 1px solid var(--input-edge);
+}
+#tools #send:focus-visible {
+  outline-offset: 1px;
+}
+body:is(.vscode-high-contrast, .vscode-high-contrast-light)
+  #tools
+  #send:disabled {
+  opacity: 1;
+  background: transparent;
+}

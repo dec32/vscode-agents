@@ -1,0 +1,143 @@
+{
+  "name": "vscode-agents",
+  "publisher": "local-relay",
+  "displayName": "Agents",
+  "description": "%description%",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "main": "./out/host/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "relay",
+          "title": "Agents",
+          "icon": "media/relay.svg"
+        }
+      ]
+    },
+    "views": {
+      "relay": [
+        {
+          "id": "relay.chat",
+          "name": "Agents",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "relay.new",
+        "title": "%relay.new%",
+        "icon": "$(add)",
+        "category": "Agents"
+      },
+      {
+        "command": "relay.history",
+        "title": "%relay.history%",
+        "icon": "$(history)",
+        "category": "Agents"
+      },
+      {
+        "command": "relay.attach",
+        "title": "%relay.attach%",
+        "icon": "$(attach)",
+        "category": "Agents"
+      },
+      {
+        "command": "relay.open",
+        "title": "%relay.open%",
+        "category": "Agents"
+      },
+      {
+        "command": "relay.scope",
+        "title": "%relay.scope%",
+        "icon": "$(filter)",
+        "category": "Agents"
+      },
+      {
+        "command": "relay.search",
+        "title": "%relay.search%",
+        "icon": "$(search)",
+        "category": "Agents"
+      },
+      {
+        "command": "relay.refresh",
+        "title": "%relay.refresh%",
+        "icon": "$(refresh)",
+        "category": "Agents"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "relay.attach",
+          "when": "editorTextFocus",
+          "group": "navigation@9"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "relay.open",
+        "key": "ctrl+alt+i",
+        "mac": "cmd+alt+i"
+      },
+      {
+        "command": "relay.attach",
+        "key": "ctrl+alt+l",
+        "mac": "cmd+alt+l",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Agents",
+      "properties": {
+        "relay.executable": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "%executable%"
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^6.2.4",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^22.20.8",
+    "@types/vscode": "1.95",
+    "@vscode/vsce": "4.1.1",
+    "jsdom": "^26.1.0",
+    "markdown-it": "^14.4.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-svelte": "^3.5.2",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  },
+  "scripts": {
+    "check": "tsc -p tsconfig.host.json --noEmit && svelte-check --tsconfig ./tsconfig.json",
+    "build": "tsc -p tsconfig.host.json && vite build",
+    "test": "npm run build && svelte-check --tsconfig ./tsconfig.json && node --test test/*.test.js",
+    "vscode:prepublish": "npm run build"
+  }
+}

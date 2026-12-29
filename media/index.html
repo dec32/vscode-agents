@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="@lang">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src @source; script-src 'nonce-@nonce';"
+    />
+    <link rel="stylesheet" href="@base/build/app.css" />
+  </head>
+  <body>
+    <script nonce="@nonce" src="@base/build/app.js"></script>
+  </body>
+</html>

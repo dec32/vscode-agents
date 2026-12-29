@@ -1,0 +1,11 @@
+{
+  "description": "在侧栏使用本机 Codex，沿用 CLI 的权限、模型和登录配置。",
+  "relay.new": "新对话",
+  "relay.history": "历史会话",
+  "relay.attach": "添加选区或当前文件",
+  "relay.open": "打开聊天",
+  "relay.scope": "切换项目",
+  "relay.search": "搜索会话",
+  "relay.refresh": "刷新会话",
+  "executable": "Codex 可执行文件的绝对路径。留空自动查找。"
+}

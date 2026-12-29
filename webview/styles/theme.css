@@ -1,0 +1,202 @@
+body {
+  --surface: var(--vscode-sideBar-background, var(--vscode-editor-background));
+  --ink: var(--vscode-sideBar-foreground, var(--vscode-foreground));
+  --muted: var(--vscode-descriptionForeground, var(--ink));
+  --focus: var(--vscode-focusBorder, var(--ink));
+  --accent: var(--vscode-textLink-foreground, var(--focus));
+  --edge: var(
+    --vscode-contrastBorder,
+    var(
+      --vscode-widget-border,
+      var(
+        --vscode-panel-border,
+        color-mix(in srgb, var(--ink) 16%, transparent)
+      )
+    )
+  );
+  --separator: var(
+    --vscode-contrastBorder,
+    var(
+      --vscode-sideBarSectionHeader-border,
+      var(--vscode-sideBar-border, var(--edge))
+    )
+  );
+  --hover: var(
+    --vscode-toolbar-hoverBackground,
+    var(
+      --vscode-list-hoverBackground,
+      color-mix(in srgb, var(--ink) 9%, transparent)
+    )
+  );
+  --panel: var(--vscode-editorWidget-background, var(--surface));
+  --panel-ink: var(--vscode-editorWidget-foreground, var(--vscode-foreground));
+  --input: var(--vscode-input-background, var(--panel));
+  --input-ink: var(--vscode-input-foreground, var(--panel-ink));
+  --input-edge: var(
+    --vscode-contrastBorder,
+    var(--vscode-input-border, var(--edge))
+  );
+  --selected: var(--vscode-list-inactiveSelectionBackground, var(--hover));
+  --selected-ink: var(--vscode-list-inactiveSelectionForeground, var(--ink));
+  --active: var(--vscode-list-activeSelectionBackground, var(--selected));
+  --active-ink: var(
+    --vscode-list-activeSelectionForeground,
+    var(--selected-ink)
+  );
+  --pad: clamp(5px, 2vw, 18px);
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px min(
+      60vw,
+      var(--history-width, clamp(92px, 34vw, 275px))
+    );
+  grid-template-rows: minmax(0, 1fr);
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  padding: 0;
+  font: var(--vscode-font-size)/1.55 var(--vscode-font-family);
+  background: var(--surface);
+  color: var(--ink);
+}
+button,
+input,
+textarea,
+select {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  min-width: 0;
+}
+button,
+select {
+  cursor: pointer;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  padding: 3px 7px;
+  border-radius: 5px;
+  max-width: 100%;
+}
+button:hover,
+select:hover {
+  background: var(--hover);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: -1px;
+}
+header,
+.bar,
+.label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#chat,
+aside {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+#chat {
+  container-type: inline-size;
+}
+/* The divider takes one layout pixel. Its transparent hit area overlaps both panes. */
+#split {
+  position: relative;
+  z-index: 2;
+  margin-inline: -2px;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+}
+#split::before,
+#split::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  pointer-events: none;
+}
+#split::before {
+  left: 2px;
+  width: 1px;
+  background: var(
+    --vscode-contrastBorder,
+    var(--vscode-sideBar-border, var(--separator))
+  );
+}
+#split::after {
+  left: calc(50% - 2px);
+  width: 4px;
+}
+#split:is(:hover, :active, :focus-visible)::after {
+  background: var(--vscode-sash-hoverBorder, var(--focus));
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.vscode-reduce-motion) #split::after {
+    transition: background-color 100ms ease-out;
+  }
+  body:not(.vscode-reduce-motion)
+    #split:hover:not(:active):not(:focus-visible)::after {
+    transition-delay: 200ms;
+  }
+}
+aside {
+  container-type: inline-size;
+  font-size: 12px;
+}
+[popover] {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(268px, calc(100vw - 10px));
+  max-height: calc(100vh - 10px);
+  color: var(--panel-ink);
+  background: var(--panel);
+  border: 1px solid
+    var(--vscode-contrastBorder, var(--vscode-editorWidget-border, var(--edge)));
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 5px 22px var(--vscode-widget-shadow);
+  overflow: auto;
+}
+
+body.vscode-light,
+body.vscode-high-contrast-light {
+  color-scheme: light;
+}
+body.vscode-dark,
+body.vscode-high-contrast {
+  color-scheme: dark;
+}
+body.vscode-reduce-motion .activity.running svg {
+  animation: none !important;
+}
+body:is(.vscode-high-contrast, .vscode-high-contrast-light)
+  :is(button, summary):hover {
+  outline: 1px dashed var(--vscode-contrastActiveBorder, var(--focus));
+  outline-offset: -1px;
+}
+body:is(.vscode-high-contrast, .vscode-high-contrast-light) button:disabled {
+  opacity: 1;
+  color: var(--vscode-disabledForeground, var(--muted));
+}

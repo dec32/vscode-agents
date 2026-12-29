@@ -1,0 +1,86 @@
+#projects,
+#options {
+  inset: 40px 5px auto auto;
+  max-height: calc(100vh - 48px);
+  max-width: calc(100vw - 10px);
+}
+#projects {
+  width: 316px;
+  padding: 7px;
+}
+#workspacePicker {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  padding: 2px 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+#workspacePicker:hover {
+  color: var(--vscode-foreground);
+}
+#workspaceName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#workspacePicker svg:last-child {
+  width: 12px;
+}
+#projects.fromComposer {
+  inset: auto auto 38px var(--pad);
+  max-height: min(390px, calc(100vh - 48px));
+}
+#projects:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+#options {
+  padding: 4px;
+  width: max-content;
+  min-width: 115px;
+}
+#options button,
+#choose {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 6px;
+}
+#choose {
+  flex: none;
+  border-top: 1px solid var(--edge);
+}
+#projectList {
+  overflow: auto;
+}
+#projectList summary {
+  cursor: pointer;
+  list-style: revert;
+  display: list-item;
+}
+#projectList button.projectOption {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  align-items: center;
+  column-gap: 6px;
+  text-align: left;
+  padding: 4px 6px;
+  width: 100%;
+}
+.projectOption svg {
+  grid-row: 1/3;
+  color: var(--muted);
+}
+.projectOption small,
+.projectOption span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.projectOption small {
+  font-size: 10px;
+  direction: ltr;
+  color: var(--muted);
+}
